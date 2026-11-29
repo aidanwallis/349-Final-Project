@@ -87,3 +87,6 @@
         grid-template-columns: 1fr;
     }
 }
+.bookmarked {
+    background-color: gold;
+}
