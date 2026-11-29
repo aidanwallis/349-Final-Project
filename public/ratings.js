@@ -52,6 +52,20 @@ function displayRatings(list) {
         details.appendChild(rightColumn);  
         info.appendChild(details);    
         card.appendChild(info);
+
+        const deleteButton = document.createElement("button");
+        deleteButton.textContent = "Delete";
+        deleteButton.className = "delete-button";
+        deleteButton.addEventListener("click", () => {
+            deleteRating(rating._id);
+        });
+        card.appendChild(deleteButton);
+
+        const editLink = document.createElement("a");
+        editLink.textContent = "Edit";
+        editLink.href = `add-rating.html?id=${rating._id}`;
+        card.appendChild(editLink);
+
         container.appendChild(card);
     }
 }
@@ -66,6 +80,23 @@ function makeDetail(label, value) {
     p.appendChild(strong);
     p.appendChild(document.createTextNode(" " + value));
     return p;
+}
+
+
+// Delete one rating, then reload the list.
+async function deleteRating(id) {
+    if (!confirm("Delete this rating?")) {
+        return;                      // user clicked Cancel
+    }
+    try {
+        const response = await fetch(`/api/ratings/${id}`, { method: "DELETE" });
+        if (!response.ok) {
+            throw new Error(`HTTP Error ${response.status}`);
+        }
+        loadRatings();               // redraw the cards without the deleted one
+    } catch (error) {
+        console.error('Failed to delete rating:', error);
+    }
 }
 
 

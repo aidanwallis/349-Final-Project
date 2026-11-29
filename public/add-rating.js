@@ -4,6 +4,34 @@
 const form = document.getElementById("ratingForm");
 const message = document.getElementById("message");
 
+// If the URL has ?id=..., we're editing instead of adding.
+const params = new URLSearchParams(window.location.search);
+const editId = params.get("id");
+
+if (editId) {
+    loadRatingToEdit(editId);
+}
+
+async function loadRatingToEdit(id) {
+    try {
+        const response = await fetch(`/api/ratings/${id}`);
+        if (!response.ok) {
+            throw new Error(`HTTP Error ${response.status}`);
+        }
+        const rating = await response.json();
+        document.getElementById("name").value = rating.name;
+        document.getElementById("rating").value = rating.rating;
+        document.getElementById("genre").value = rating.genre;
+        if (rating.datePlayed) {
+            document.getElementById("datePlayed").value = rating.datePlayed.slice(0, 10);
+        }
+        document.getElementById("review").value = rating.review || "";
+    } catch (error) {
+        console.error("Failed to load rating:", error);
+        message.textContent = "Could not load that rating.";
+    }
+}
+
 // When the form is submitted, send the new rating to the server.
 form.addEventListener("submit", async (event) => {
     event.preventDefault();   // stop the browser from reloading the page
@@ -28,8 +56,14 @@ form.addEventListener("submit", async (event) => {
 
     // Send it to the server.
     try {
-        const response = await fetch("/api/ratings", {
-            method: "POST",
+        let url = "/api/ratings";
+        let method = "POST";
+        if (editId) {
+            url = `/api/ratings/${editId}`;
+            method = "PUT";
+        }
+        const response = await fetch(url, {
+            method: method,
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(newRating)
         });
