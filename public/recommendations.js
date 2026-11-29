@@ -5,11 +5,15 @@ for (const card of cards) {
     const button = document.createElement("button");
     button.textContent = "Bookmark";
 
+    // Clicking turns the bookmark on or off.
     button.addEventListener("click", () => {
-        button.classList.toggle("bookmarked");              
-            button.textContent = "Saved";               
+        button.classList.toggle("bookmarked");
+        if (button.classList.contains("bookmarked")) {
+            button.textContent = "Saved";
+        } else {
             button.textContent = "Bookmark";
         }
     });
 
-    card.appendChild(button);                                 
+    card.appendChild(button);
+}

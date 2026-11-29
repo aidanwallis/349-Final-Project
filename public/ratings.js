@@ -45,7 +45,11 @@ function displayRatings(list) {
         rightColumn.className = 'detail-column';
         rightColumn.appendChild(makeDetail("Rating", `${rating.rating}/10`));
 
-        rightColumn.appendChild(makeDetail("Date Played", new Date(rating.datePlayed).toLocaleDateString('en-US', { timeZone: 'UTC' })));
+        let dateText = "Not set";
+        if (rating.datePlayed) {
+            dateText = new Date(rating.datePlayed).toLocaleDateString('en-US', { timeZone: 'UTC' });
+        }
+        rightColumn.appendChild(makeDetail("Date Played", dateText));
 
         info.appendChild(title);
         details.appendChild(leftColumn); 
