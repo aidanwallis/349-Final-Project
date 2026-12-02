@@ -19,6 +19,13 @@ async function loadRatings() {
 
 loadRatings();
 
+// TEMP: Local cover images until ratings are linked to image data in the database.
+const temporaryGameImages = {
+    "Elden Ring": "images/eldenring.jpg",
+    "Valorant": "images/valorant.jpg",
+    "Rust": "images/rust.jpg",
+    "GTA V": "images/gtav.jpg"
+};
 
 function displayRatings(list) {
     const container = document.getElementById('ratingsList');
@@ -27,6 +34,13 @@ function displayRatings(list) {
     for (const rating of list) {
         const card = document.createElement("div");
         card.className = "rating-box game-card";
+
+        const image = document.createElement("img");
+        image.src = temporaryGameImages[rating.name] || "images/noimage.png";
+        image.alt = temporaryGameImages[rating.name]
+            ? `${rating.name} cover art`
+            : "No image available";
+        card.appendChild(image);
 
         const info = document.createElement("div");
         info.className = 'game-info';
@@ -37,25 +51,24 @@ function displayRatings(list) {
         const details = document.createElement("div");
         details.className = 'game-details';
 
-        const leftColumn = document.createElement("div");
-        leftColumn.className = 'detail-column';
-        leftColumn.appendChild(makeDetail("Genre", rating.genre));
-
-        const rightColumn = document.createElement("div");
-        rightColumn.className = 'detail-column';
-        rightColumn.appendChild(makeDetail("Rating", `${rating.rating}/10`));
+        const detailColumn = document.createElement("div");
+        detailColumn.className = 'detail-column';
+        detailColumn.appendChild(makeDetail("Genre", rating.genre));
+        detailColumn.appendChild(makeDetail("Rating", `${rating.rating}/10`));
 
         let dateText = "Not set";
         if (rating.datePlayed) {
             dateText = new Date(rating.datePlayed).toLocaleDateString('en-US', { timeZone: 'UTC' });
         }
-        rightColumn.appendChild(makeDetail("Date Played", dateText));
+        detailColumn.appendChild(makeDetail("Date Played", dateText));
 
         info.appendChild(title);
-        details.appendChild(leftColumn); 
-        details.appendChild(rightColumn);  
-        info.appendChild(details);    
+        details.appendChild(detailColumn);
+        info.appendChild(details);
         card.appendChild(info);
+
+        const actions = document.createElement("div");
+        actions.className = "rating-actions";
 
         const deleteButton = document.createElement("button");
         deleteButton.textContent = "Delete";
@@ -63,12 +76,14 @@ function displayRatings(list) {
         deleteButton.addEventListener("click", () => {
             deleteRating(rating._id);
         });
-        card.appendChild(deleteButton);
+        actions.appendChild(deleteButton);
 
         const editLink = document.createElement("a");
         editLink.textContent = "Edit";
         editLink.href = `add-rating.html?id=${rating._id}`;
-        card.appendChild(editLink);
+        editLink.className = "edit-button";
+        actions.appendChild(editLink);
+        card.appendChild(actions);
 
         container.appendChild(card);
     }
