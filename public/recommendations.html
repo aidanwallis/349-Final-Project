@@ -92,9 +92,19 @@
                 </div>
             </section>
 
+            <!-- AI Recommender Chatbox -->
             <section class="recommendations-right">
                 <h2>AI Recommender</h2>
-                <!-- Put right-side content here -->
+                <p class="chat-description">Ask for game recommendations based on your saved ratings.</p> 
+                <div id="chatMessages" class="chat-messages" role="log" aria-live="polite" aria-label="Chat messages">
+                    <p class="chat-message assistant-message">Hi! Tell me what you're in the mood to play, or ask for a recommendation.</p> <!-- Initial chatbox text -->
+                </div>
+                <form id="chatForm" class="chat-form">
+                    <label for="chatInput">Your message</label>
+                    <textarea id="chatInput" name="message" rows="3" maxlength="1000" placeholder="What should I play next?" required></textarea> <!-- placeholder: Default message when no text is input  -->
+                    <button id="chatSend" type="submit">Send</button>
+                </form>
+                <p id="chatStatus" class="chat-status" role="status" aria-live="polite"></p>
             </section>
         </main>
 
