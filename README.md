@@ -12,6 +12,14 @@ npm start
 Open http://localhost:3000 in your browser. For automatic restarts while
 developing, use `npm run dev` instead of `npm start`.
 
+## Database using MongoDB
+
+Install MongoDB Community Server (https://www.mongodb.com/try/download/community)
+Optionally, install MongoDB Compass (https://www.mongodb.com/products/tools/compass) and connect to the community server using:
+```sh
+mongodb://127.0.0.1:27017
+```
+
 ## Environment Variables
 
 Set these values in `.env` to enable AI recommendations:
